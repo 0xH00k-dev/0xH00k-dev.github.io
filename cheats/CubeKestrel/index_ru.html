@@ -3,8 +3,9 @@
 <head>
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://0xh00k-dev.github.io/cheats/CubeKestrel/index_ru.html">
-    <meta property="og:title" content="CubeKestrel v1.0.0 — Беспалевный чит-мод для Minecraft 1.21 (Fabric)">
-    <meta property="og:description" content="Лёгкий беспалевный чит без лишних окон: меню в настройках управления, скрытие на проверку (Panic Mode), X-Ray и авто-калибровка под античит.">
+<meta property="og:title" content="CubeKestrel — Приватный легитный клиент для Minecraft 1.21 (Fabric)">
+<meta property="og:description" content="Компактный беспалевный клиент с шейдерным меню, встроенным Panic Mode, BedRadar, авто-калибровкой под античит и X-Ray.">
+
     <meta property="og:image" content="https://0xh00k-dev.github.io/cheats/CubeKestrel/cubekestrel_logo.png">
     <meta name="twitter:card" content="summary">
     <meta charset="UTF-8">
@@ -42,25 +43,37 @@
         <h2>Как установить?</h2>
         <div class="sub-block">
             <h3>1. Скачайте чит с GitHub</h3>
-<div class="download-box"><select id="version-select" class="version-select">
-    <option value="" disabled selected>Выберите версию</option>
-    <option value="https://github.com/0xH00k-dev/CubeKestrel/releases/download/v1.0.0/cubekestrel-1.0.0.jar">v1.0.0 — Minecraft 1.21 (Fabric)</option>
-</select>
 
-<button id="gh-download-btn" class="btn-line btn-download">Download ↗</button>
+
+<div class="download-controls">
+    <select id="cheat-select" class="version-select">
+        <option value="v4.8.2/cubekestrel-ck-v4.8.2">v4.8.2</option>
+
+    </select>
+
+    <select id="version-select" class="version-select">
+        <option value="" disabled selected>Выберите версию Minecraft</option>
+        <option value="-1.21">Minecraft 1.21 (Fabric)</option>
+    </select>
+
+    <button id="gh-download-btn" class="btn-line btn-download">Download ↗</button>
+</div>
 
 <script>
 document.getElementById('gh-download-btn').addEventListener('click', function() {
-    const select = document.getElementById('version-select');
-    const selectedUrl = select.value;
+    const cheatPart = document.getElementById('cheat-select').value;
+    const mcPart = document.getElementById('version-select').value;
     
-    if (selectedUrl) {
-        // Исправлено: убрана лишняя запятая в строке флагов
+    const baseUrl = 'https://github.com/0xH00k-dev/CubeKestrel/releases/download/';
+    
+    if (cheatPart && mcPart) {
+        const selectedUrl = baseUrl + cheatPart + mcPart + '.jar';
         window.open(selectedUrl, '_blank', 'noopener,noreferrer');
     }
 });
 </script>
-</div>
+
+
         </div>
         <div class="sub-block">
             <h3>2. Установите Fabric Loader и Fabric API</h3>
@@ -76,23 +89,24 @@ document.getElementById('gh-download-btn').addEventListener('click', function() 
 
 
 <section id="howtouse" class="scroll-step">
-    <div class="container">
-        <h2>Как пользоваться?</h2>
+    <div class="container"><h2>Как пользоваться?</h2>
         <div class="sub-block">
             <h3>1. Открытие меню</h3>
-            <p>Запустите игру и зайдите в <strong>Настройки → Управление → Назначение клавиш</strong>. Вкладка с настройками чита <strong>CubeKestrel</strong> находится в самом верху списка.</p>
+            <p>Запустите игру и нажмите <code>Right Shift</code>, чтобы открыть шейдерное меню <strong>CubeKestrel</strong> с категориями модулей, настройками, промокодами и выбором фоновой темы.</p>
         </div>
         <div class="sub-block">
             <h3>2. Авто-калибровка под античит</h3>
-            <p>Перед использованием модулей движения (<strong>Speed</strong> и <strong>HighJump</strong>) на сервере рекомендуется нажать кнопку <strong>«Калибровка АЧ»</strong> в шапке меню. Персонаж сам пробежит и подпрыгнет 5 секунд, чтобы определить лимиты сервера и сделать безопасные значения(иногда работает не корректно).</p>
+            <p>Перед использованием модулей движения (<strong>Speed</strong> и <strong>HighJump</strong>) на сервере рекомендуется включить <strong>AutoCalibrate</strong> во вкладке <strong>Movement</strong>. Персонаж сам пробежит и подпрыгнет несколько секунд, чтобы определить лимиты сервера и выставить безопасные значения (иногда работает некорректно).</p>
         </div>
         <div class="sub-block">
-            <h3>3. Управление функциями и X-Ray</h3>
-            <p>Включайте нужные модули по горячим клавишам (по умолчанию <code>G</code> — FullBright, <code>H</code> — PlayerESP, <code>N</code> — AutoWaterDrop, <code>R</code> — BowAimbot, можно настроить свои). В настройках <strong>X-Ray</strong> можно открыть список блоков с поиском и выбрать нужные руды.</p>
+            <h3>3. Управление функциями, BedRadar и X-Ray</h3>
+            <p>Включайте модули левым кликом в меню или по горячим клавишам (разверните карточку модуля на стрелку или <code>ПКМ</code>, чтобы назначить свой бинд в пункте <strong>Bind</strong>). В настройках <strong>X-Ray</strong> можно открыть список блоков с поиском и выбрать нужные руды, а <strong>BedRadar</strong> автоматически покажет слои защиты кроватей и кратчайший путь прокопа.</p>
         </div>
         <div class="sub-block">
-            <h3>4. Скрытие при проверке (Panic Mode)</h3>
-            <p>Если вас вызвали на проверку читов с демонстацией экрана, нажмите клавишу <code>P</code> (можно изменить в настройках). Чит мгновенно выключит все функции, уберёт интерфейс с экрана, скроет свою вкладку из настроек управления и исчезнет из списка модов. Повторное нажатие <code>P</code> вернёт всё обратно.</p>
+            <h3>4. Скрытие при проверке (Self-Destruct / Panic Mode)</h3>
+            <p>Если вас вызвали на проверку читов с демонстрацией экрана, нажмите забинженную клавишу модуля <strong>SelfDestruct</strong> (настраивается во вкладке <strong>Misc</strong>). Клиент мгновенно выключит все функции, уберёт интерфейс с экрана и исчезнет из списка модов (ModMenu). Повторное нажатие вернёт всё обратно.</p>
+        </div>
+
         </div>
     </div>
 </section>
@@ -101,17 +115,19 @@ document.getElementById('gh-download-btn').addEventListener('click', function() 
     <div class="container">
         <h2>Что внутри и в чём особенность?</h2>
         <div class="sub-block">
-            <h3>Уникальное меню без аналогов</h3>
-            <p>В отличие от обычных чит-клиентов с громоздкими окнами поверх экрана, <strong>CubeKestrel</strong> нативно вшит прямо в стандартное меню <em>«Назначение клавиш»</em> Minecraft. Все вкладки, ползунки, фильтр блоков и кнопки калибровки выглядят как родной интерфейс игры.</p>
+            <h3>Уникальное шейдерное меню с векторной графикой</h3>
+<p>Забудьте про кривые, тормозящие меню. <strong>CubeKestrel</strong> нарисован целиком через собственный шейдер с чётким векторным шрифтом и четырьмя анимированными фонами (<strong>Topography</strong>, <strong>Radar</strong>, <strong>XOR</strong> и <strong>Matrix</strong>). Весь мод весит около 300 КБ, открывается мгновенно и вообще не ест FPS.</p>
+
         </div>
         <div class="sub-block">
             <h3>Продвинутая система скрытия (Panic Mode)</h3>
-            <p>При нажатии клавиши <code>P</code> мод мгновенно заметает все следы в самой игре: выключает визуалы, очищает привязки клавиш, вырезает свой раздел из настроек управления и скрывает себя из списка модов Fabric. При поверхностной проверке экрана обнаружить его невозможно — единственный способ найти чит, это вручную открыть папку <code>mods</code>.</p>
+            <p>При нажатии забинженной клавиши <strong>SelfDestruct</strong> мод мгновенно заметает все следы в игре: выключает все активные модули, убирает HUD с экрана, блокирует открытие меню и полностью скрывает себя из списка модов (ModMenu). При проверке экрана обнаружить его невозможно, а повторное нажатие клавиши возвращает все функции обратно.</p>
         </div>
         <div class="sub-block">
-            <h3>Полный набор модулей и авто-калибровка</h3>
-            <p>Внутри собраны 11 продуманных функций на все случаи: автоматической калибровки под античит любого сервера и <strong>AutoWaterDrop</strong> с поиском ведра в инвентаре до <strong>X-Ray</strong>, 3D-траекторий снарядов и плавного <strong>BowAimbot</strong>.</p>
+            <h3>Боевой арсенал для BedWars, легитный Scaffold и авто-калибровка</h3>
+            <p>Внутри собраны продуманные модули для PvP и мини-игр: <strong>KillAura</strong> с упреждением и защитой от падения с мостов, <strong>BedRadar</strong> с 360°-иконками слоёв защиты и кратчайшим путём прокопа, прыжковый <strong>Scaffold (Telly Bridge)</strong> с <strong>BlockClutch</strong>, уклонение от стрел <strong>ArrowDodge</strong>, <strong>ItemESP</strong> с иконками лута, <strong>X-Ray</strong> и авто-калибровка под античит.</p>
         </div>
+
     </div>
 </section>
 
@@ -124,17 +140,18 @@ document.getElementById('gh-download-btn').addEventListener('click', function() 
 </section>-->
 <section id="license" class="scroll-step">
     <div class="container">
-        <h2>Авторские права</h2>
+        <h2>Авторские права и лицензия</h2>
         <div class="sub-block">
-            <h3>Лицензия: All Rights Reserved</h3>
-            <p>Copyright (c) 2026 0xH00k-dev. Все права защищены. Чит <strong>CubeKestrel</strong> и его исходный код являются интеллектуальной собственностью автора. Просмотр кода на GitHub, а также скачивание и использование мода для личной некоммерческой игры разрешены; любое копирование, создание форков, изменение, распространение или перезалив на сторонние ресурсы без предварительного письменного разрешения автора (0xH00k-dev) строго запрещены.</p>
+            <h3>Лицензия: Source-Available (All Rights Reserved)</h3>
+            <p>Copyright (c) 2026 0xH00k-dev. Все права защищены. Чит <strong>CubeKestrel</strong> и его исходный код являются интеллектуальной собственностью автора. Просмотр кода на <a href="https://github.com/0xH00k-dev/CubeKestrel" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub</a>, а также скачивание и использование неизменённого мода для личной некоммерческой игры разрешены. Любое копирование, создание форков для распространения, изменение, ребрендинг или перезалив на сторонние ресурсы без предварительного письменного разрешения автора (0xH00k-dev) строго запрещены.</p>
         </div>
         <div class="sub-block">
             <h3>Отказ от ответственности</h3>
-            <p><strong>CubeKestrel</strong> является независимой авторской разработкой и никак не связан с Mojang Studios, Microsoft или разработчиками Fabric. Мод предоставляется «как есть» (AS IS) исключительно в ознакомительных и образовательных целях.</p>
+            <p><strong>CubeKestrel</strong> является независимой авторской разработкой и никак не связан с Mojang Studios, Microsoft или разработчиками Fabric. Мод предоставляется «как есть» (AS IS), без каких-либо гарантий, исключительно для личного некоммерческого использования.</p>
         </div>
     </div>
 </section>
+
 
 
     </div>
@@ -144,9 +161,9 @@ document.getElementById('gh-download-btn').addEventListener('click', function() 
     <div class="container">
         <h2>О разработчике</h2>
         <div class="sub-block">
-            <h3>Game Hacking &amp; Modding</h3>
-            <p>Я занимаюсь исключительно разработкой читов и клиентских утилит для видеоигр.</p>
-            <p style="margin-top: 8px;">Если у вас есть вопросы по какому-либо из моих проектов, пишите их на <a href="mailto:0xH00K.dev@gmail.com" class="inline-link">почту</a></p>
+            <h3>0xH00k-dev</h3>
+            <p>Я занимаюсь разработкой читов и клиентских утилит для видеоигр, включая проект CubeKestrel.</p>
+            <p style="margin-top: 8px;">Если у вас есть вопросы по работе клиента, предложения или запрос на создание форка/модификации, пишите на <a href="mailto:0xH00k.dev@gmail.com" class="inline-link">почту</a>.</p>
         </div>
     </div>
 </section>

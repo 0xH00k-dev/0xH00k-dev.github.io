@@ -24,7 +24,7 @@
         <img src="cubekestrel_logo.png" alt="0xH00k-dev" class="hero-logo">
         <div class="badge">0xH00k-dev</div>
         <h1>Cube<span>Kestrel</span></h1>
-        <!--<p class="subtitle">Memory manipulation, hooking &amp; game internals</p>-->
+
         <div class="nav-list">
             <a href="#howtoinstall" class="btn-line">How to install?</a>
             <a href="#howtouse" class="btn-line">How to use?</a>
@@ -42,24 +42,35 @@
         <div class="sub-block">
             <h3>1. Download the cheat from GitHub</h3>
             <div class="download-box">
-<select id="version-select" class="version-select">
-    <option value="" disabled selected>Choose version</option>
-    <option value="https://github.com/0xH00k-dev/CubeKestrel/releases/download/v1.0.0/cubekestrel-1.0.0.jar">v1.0.0 — Minecraft 1.21 (Fabric)</option>
-</select>
+<div class="download-controls">
+    <select id="cheat-select" class="version-select">
+        <option value="" disabled selected>Choose cheat version</option>
+        <option value="v4.8.2/cubekestrel-ck-v4.8.2">v4.8.2</option>
 
-<button id="gh-download-btn" class="btn-line btn-download">Download ↗</button>
+    </select>
+
+    <select id="version-select" class="version-select">
+        <option value="" disabled selected>Choose Minecraft</option>
+        <option value="-1.21">Minecraft 1.21 (Fabric)</option>
+    </select>
+
+    <button id="gh-download-btn" class="btn-line btn-download">Download ↗</button>
+</div>
 
 <script>
 document.getElementById('gh-download-btn').addEventListener('click', function() {
-    const select = document.getElementById('version-select');
-    const selectedUrl = select.value;
+    const cheatPart = document.getElementById('cheat-select').value;
+    const mcPart = document.getElementById('version-select').value;
     
-    if (selectedUrl) {
-        // Исправлено: убрана лишняя запятая в строке флагов
+    const baseUrl = 'https://github.com/0xH00k-dev/CubeKestrel/releases/download/';
+    
+    if (cheatPart && mcPart) {
+        const selectedUrl = baseUrl + cheatPart + mcPart + '.jar';
         window.open(selectedUrl, '_blank', 'noopener,noreferrer');
     }
 });
 </script>
+
             </div>
         </div>
         <div class="sub-block">
@@ -79,40 +90,42 @@ document.getElementById('gh-download-btn').addEventListener('click', function() 
         <h2>How to use?</h2>
         <div class="sub-block">
             <h3>1. Opening the menu</h3>
-            <p>Launch the game and go to <strong>Options → Controls → Key Binds</strong>. The settings tab for the <strong>CubeKestrel</strong> cheat is located at the very top of the list.</p>
+            <p>Launch the game and press <code>Right Shift</code> to open the <strong>CubeKestrel</strong> shader menu with module categories, settings, promocodes, and background theme selection.</p>
         </div>
         <div class="sub-block">
             <h3>2. Anticheat auto-calibration</h3>
-            <p>Before using movement modules (<strong>Speed</strong> and <strong>HighJump</strong>) on a server, it is recommended to click the <strong>"AC Calibration"</strong> button in the menu header. Your character will automatically sprint and jump for 5 seconds to detect the server's limits and set safe values (may occasionally work inaccurately).</p>
+            <p>Before using movement modules (<strong>Speed</strong> and <strong>HighJump</strong>) on a server, it is recommended to enable <strong>AutoCalibrate</strong> in the <strong>Movement</strong> tab. Your character will automatically sprint and jump for a few seconds to detect the server's limits and set safe values (may occasionally work inaccurately).</p>
         </div>
         <div class="sub-block">
-            <h3>3. Controlling features and X-Ray</h3>
-            <p>Toggle the desired modules using hotkeys (by default: <code>G</code> — FullBright, <code>H</code> — PlayerESP, <code>N</code> — AutoWaterDrop, <code>R</code> — BowAimbot; you can customize them). In the <strong>X-Ray</strong> settings, you can open a searchable block list and select the ores you need.</p>
+            <h3>3. Controlling features, BedRadar, and X-Ray</h3>
+            <p>Toggle modules with a left click in the menu or via hotkeys (expand a module card using the arrow or <code>RMB</code> to assign your own hotkey in the <strong>Bind</strong> field). In the <strong>X-Ray</strong> settings, you can open a searchable block list and select the ores you need, while <strong>BedRadar</strong> automatically displays bed defense layers and the shortest break path.</p>
         </div>
         <div class="sub-block">
-            <h3>4. Hiding during a screen-share check (Panic Mode)</h3>
-            <p>If you are called in for a cheat check with screen sharing, press the <code>P</code> key (can be changed in settings). The cheat will instantly disable all features, remove the HUD from the screen, hide its tab from the Controls settings, and disappear from the mod list. Pressing <code>P</code> again will restore everything.</p>
+            <h3>4. Hiding during a screen-share check (Self-Destruct / Panic Mode)</h3>
+            <p>If you are called in for a cheat check with screen sharing, press your bound <strong>SelfDestruct</strong> key (configured in the <strong>Misc</strong> tab). The client will instantly disable all features, remove the HUD from the screen, and disappear from the mod list (ModMenu). Pressing the key again will restore everything.</p>
         </div>
     </div>
 </section>
+
 
 <section id="whatinside" class="scroll-step">
     <div class="container">
         <h2>What's inside and what makes it special?</h2>
         <div class="sub-block">
-            <h3>Unique menu with no analogues</h3>
-            <p>Unlike conventional cheat clients with bulky overlay windows, <strong>CubeKestrel</strong> is natively built right into Minecraft's standard <em>"Key Binds"</em> menu. All tabs, sliders, block filters, and calibration buttons look just like the game's native interface.</p>
+            <h3>Unique shader-based menu with vector graphics</h3>
+            <p>Forget clunky, laggy menus. <strong>CubeKestrel</strong> is rendered entirely through a custom shader with crisp vector typography and four animated backgrounds (<strong>Topography</strong>, <strong>Radar</strong>, <strong>XOR</strong>, and <strong>Matrix</strong>). The entire mod weighs around 300 KB, opens instantly, and has zero impact on FPS.</p>
         </div>
         <div class="sub-block">
             <h3>Advanced hiding system (Panic Mode)</h3>
-            <p>When pressing the <code>P</code> key, the mod instantly covers all its tracks in-game: it disables visuals, clears keybindings, strips its section from the Controls settings, and hides itself from the Fabric mod list. During a surface-level screen check, it is impossible to detect — the only way to find the cheat is to manually open the <code>mods</code> folder.</p>
+            <p>When you press your bound <strong>SelfDestruct</strong> key, the mod instantly wipes all traces in-game: it disables all active modules, removes the HUD from the screen, locks menu access, and completely hides itself from the mod list (ModMenu). It is impossible to spot during a screen-share check, while pressing the key again brings all features back.</p>
         </div>
         <div class="sub-block">
-            <h3>Full set of modules and auto-calibration</h3>
-            <p>Inside, there are 11 well-crafted features for every situation: from automatic calibration for any server's anticheat and <strong>AutoWaterDrop</strong> with inventory bucket swapping, to <strong>X-Ray</strong>, 3D projectile trajectories, and smooth <strong>BowAimbot</strong>.</p>
+            <h3>BedWars combat arsenal, legit Scaffold, and auto-calibration</h3>
+            <p>Inside, you get well-crafted modules for PvP and minigames: <strong>KillAura</strong> with target prediction and anti-bridge-fall protection, <strong>BedRadar</strong> with 360° defense layer icons and the shortest break path, sprint-jumping <strong>Scaffold (Telly Bridge)</strong> with <strong>BlockClutch</strong>, <strong>ArrowDodge</strong>, <strong>ItemESP</strong> with loot icons, <strong>X-Ray</strong>, and anticheat auto-calibration.</p>
         </div>
     </div>
 </section>
+
 
 
 <!--<section id="tools" class="scroll-step">
